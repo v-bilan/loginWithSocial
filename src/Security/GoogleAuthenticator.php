@@ -32,12 +32,12 @@ class GoogleAuthenticator extends AbstractAuthenticator
     public function authenticate(Request $request): Passport
     {
         $client = $this->clientRegistry->getClient('google');
-        /** @var \League\OAuth2\Client\Provider\GoogleUser $googleUser */
-        $googleUser = $client->fetchUser();
+        /** @var \League\OAuth2\Client\Provider\GoogleUser $user */
+        $user = $client->fetchUser();
 
         return new SelfValidatingPassport(
-            new UserBadge($googleUser->getId(), function () use ($googleUser) {
-                $email = $googleUser->getEmail();
+            new UserBadge($user->getId(), function () use ($user) {
+                $email = $user->getEmail();
 
                 $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
                 if (!$user) {
