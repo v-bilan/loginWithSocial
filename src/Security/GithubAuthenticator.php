@@ -34,7 +34,7 @@ class GithubAuthenticator extends AbstractAuthenticator
         $client = $this->clientRegistry->getClient('github');
 
 
-        /** @var \League\OAuth2\Client\Provider\ResourceOwnerInterface $user */
+        /** @var \League\OAuth2\Client\Provider\GithubResourceOwner $user */
         $user = $client->fetchUser();
 
         return new SelfValidatingPassport(
